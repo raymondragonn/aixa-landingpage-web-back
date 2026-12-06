@@ -20,13 +20,13 @@ REST API in plain PHP and MySQL that serves the service catalog, admin users and
 Prerequisites: PHP with the mysqli extension, MySQL/MariaDB and an Apache-style local server (XAMPP, MAMP or similar).
 
 1. Copy the project into your web root (the seed data points image URLs to `http://localhost/apiAixa/uploads/`).
-2. Create a database named `cosmetologia` and load the schema and seed data:
+2. Create a database named `cosmetologia` and load the schema and seed data (first replace `CHANGE_ME` in the admin seed of `users.sql` with a bcrypt hash of your admin password):
    ```bash
    mysql -u <user> -p -e "CREATE DATABASE cosmetologia"
    mysql -u <user> -p < users.sql
    mysql -u <user> -p < services0.sql
    ```
-3. Set the database connection in the constructors of `servicesModel.php` and `loginModel.php`, and the SMTP account in `servicesModel.php::sendEmail`.
+3. Set the database connection in the constructors of `servicesModel.php` and `loginModel.php`. The contact form reads the Gmail SMTP account from the environment variables `SMTP_USER` and `SMTP_PASS` (e.g. `SetEnv` in Apache).
 4. Install dependencies (PHPMailer is also vendored in `vendor/`):
    ```bash
    composer install

@@ -25,5 +25,7 @@ CREATE INDEX idx_username ON users(user);
 
 SET FOREIGN_KEY_CHECKS = 1;
 
+-- Replace CHANGE_ME with a bcrypt hash of your admin password, e.g.:
+--   php -r "echo password_hash('your-password', PASSWORD_DEFAULT);"
 INSERT INTO users (user, password, email, is_admin, active) 
-VALUES ('admin', 'admin', 'admin@yourdomain.com', TRUE, TRUE);
+VALUES ('admin', 'CHANGE_ME', 'admin@yourdomain.com', TRUE, TRUE);
